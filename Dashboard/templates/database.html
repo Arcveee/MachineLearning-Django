@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Dashboard - Base de Données</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        nav { background: #1a252f; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; height: 60px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        .nav-logo { font-size: 18px; font-weight: bold; color: #3498db; }
+        .nav-links { display: flex; align-items: center; gap: 5px; }
+        .nav-links a { color: #ccc; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-size: 14px; transition: background 0.2s, color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { background: #3498db; color: white; }
+        .nav-separator { color: #4a6278; padding: 0 10px; font-size: 18px; }
+        .nav-profile { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #ccc; font-size: 14px; }
+        .avatar { width: 34px; height: 34px; border-radius: 50%; background: #3498db; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; color: white; }
+
+        .page { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .page h2 { color: #2c3e50; margin-bottom: 25px; font-size: 22px; }
+
+        .tabs { display: flex; gap: 5px; margin-bottom: 25px; }
+        .tab { padding: 9px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; background: #dde; color: #555; transition: background 0.2s; }
+        .tab.active { background: #3498db; color: white; }
+
+        .form-section { background: white; border-radius: 8px; padding: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-section h3 { color: #2c3e50; margin-bottom: 20px; font-size: 16px; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; outline: none; transition: border 0.2s; }
+        .form-group input:focus, .form-group select:focus { border-color: #3498db; }
+
+        .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; }
+
+        .file-drop { border: 2px dashed #bbb; border-radius: 6px; padding: 40px; text-align: center; color: #888; cursor: pointer; transition: border 0.2s; }
+        .file-drop:hover { border-color: #3498db; color: #3498db; }
+        .file-drop input { display: none; }
+
+        .btn { background: #3498db; color: white; border: none; padding: 11px 28px; border-radius: 4px; cursor: pointer; font-size: 14px; transition: background 0.2s; }
+        .btn:hover { background: #2980b9; }
+        .btn-outline { background: white; color: #3498db; border: 1px solid #3498db; margin-right: 10px; }
+        .btn-outline:hover { background: #eaf4fb; }
+        .form-actions { margin-top: 25px; display: flex; justify-content: flex-end; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">ML Dashboard</div>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/database/" class="active">Base de Données</a>
+            <a href="#">Data Mining</a>
+            <a href="#">Export</a>
+            <span class="nav-separator">|</span>
+            <div class="nav-profile">
+                <div class="avatar">JD</div>
+                <span>Profil</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page">
+        <h2>Base de Données</h2>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('sql', this)">Connexion SQL</button>
+            <button class="tab" onclick="showTab('csv', this)">Importer CSV</button>
+            <button class="tab" onclick="showTab('api', this)">API / URL</button>
+        </div>
+
+        <!-- SQL -->
+        <div id="tab-sql" class="form-section">
+            <h3>Connexion à une base de données SQL</h3>
+            <div class="form-group">
+                <label>Type de base de données</label>
+                <select>
+                    <option>MySQL</option>
+                    <option>PostgreSQL</option>
+                    <option>SQLite</option>
+                    <option>SQL Server</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Hôte</label>
+                    <input type="text" placeholder="localhost">
+                </div>
+                <div class="form-group">
+                    <label>Port</label>
+                    <input type="number" placeholder="3306">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Nom de la base</label>
+                <input type="text" placeholder="ma_base">
+            </div>
+            <div class="form-group">
+                <label>Utilisateur</label>
+                <input type="text" placeholder="root">
+            </div>
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline">Tester la connexion</button>
+                <button class="btn">Connecter</button>
+            </div>
+        </div>
+
+        <!-- CSV -->
+        <div id="tab-csv" class="form-section" style="display:none;">
+            <h3>Importer un fichier CSV / Excel</h3>
+            <div class="form-group">
+                <label>Nom du dataset</label>
+                <input type="text" placeholder="ex: dataset_train">
+            </div>
+            <div class="form-group">
+                <label>Séparateur</label>
+                <select>
+                    <option value=",">Virgule ( , )</option>
+                    <option value=";">Point-virgule ( ; )</option>
+                    <option value="\t">Tabulation</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Fichier</label>
+                <label class="file-drop" for="file-input">
+                    <input type="file" id="file-input" accept=".csv,.xlsx,.xls">
+                    &#128193; Glissez votre fichier ici ou cliquez pour parcourir<br>
+                    <small>CSV, Excel (.xlsx, .xls) — max 50 Mo</small>
+                </label>
+            </div>
+            <div class="form-actions">
+                <button class="btn">Importer</button>
+            </div>
+        </div>
+
+        <!-- API -->
+        <div id="tab-api" class="form-section" style="display:none;">
+            <h3>Connexion via API / URL</h3>
+            <div class="form-group">
+                <label>URL de l'API</label>
+                <input type="url" placeholder="https://api.exemple.com/data">
+            </div>
+            <div class="form-group">
+                <label>Méthode</label>
+                <select>
+                    <option>GET</option>
+                    <option>POST</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Clé API (optionnel)</label>
+                <input type="text" placeholder="Bearer token ou API key">
+            </div>
+            <div class="form-group">
+                <label>Format de réponse</label>
+                <select>
+                    <option>JSON</option>
+                    <option>CSV</option>
+                    <option>XML</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline">Tester</button>
+                <button class="btn">Charger</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(name, el) {
+            document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + name).style.display = 'block';
+            el.classList.add('active');
+        }
+    </script>
+</body>
+</html>

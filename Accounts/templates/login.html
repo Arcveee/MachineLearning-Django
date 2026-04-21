@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - ML Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .login-container { background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); width: 100%; max-width: 420px; padding: 40px; }
+        .logo { text-align: center; margin-bottom: 30px; }
+        .logo h1 { color: #3498db; font-size: 28px; margin-bottom: 5px; }
+        .logo p { color: #7f8c8d; font-size: 14px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; font-weight: 500; }
+        .form-group input { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; transition: border 0.2s; }
+        .form-group input:focus { border-color: #3498db; }
+        .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; font-size: 13px; }
+        .form-options label { color: #555; cursor: pointer; }
+        .form-options a { color: #3498db; text-decoration: none; }
+        .form-options a:hover { text-decoration: underline; }
+        .btn { width: 100%; background: #3498db; color: white; border: none; padding: 13px; border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+        .btn:hover { background: #2980b9; }
+        .divider { text-align: center; margin: 25px 0; color: #aaa; font-size: 13px; position: relative; }
+        .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: #ddd; }
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+        .signup-link { text-align: center; margin-top: 20px; font-size: 14px; color: #555; }
+        .signup-link a { color: #3498db; text-decoration: none; font-weight: 500; }
+        .signup-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>ML Dashboard</h1>
+            <p>Connectez-vous à votre compte</p>
+        </div>
+
+        {% if messages %}
+        <ul style="list-style:none; margin-bottom:15px;">
+            {% for message in messages %}
+            <li style="padding:10px 14px; border-radius:6px; font-size:13px; background:#fdecea; color:#e74c3c;">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Nom d'utilisateur</label>
+                <input type="text" name="username" placeholder="nom_utilisateur" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-options">
+                <label>
+                    <input type="checkbox" name="remember"> Se souvenir de moi
+                </label>
+                <a href="#">Mot de passe oublié ?</a>
+            </div>
+
+            <button type="submit" class="btn">Se connecter</button>
+        </form>
+
+        <div class="divider">OU</div>
+
+        <div class="signup-link">
+            Pas encore de compte ? <a href="{% url 'register' %}">Créer un compte</a>
+        </div>
+    </div>
+</body>
+</html>

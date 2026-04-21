@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - ML Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); width: 100%; max-width: 420px; padding: 40px; }
+        .logo { text-align: center; margin-bottom: 30px; }
+        .logo h1 { color: #3498db; font-size: 28px; margin-bottom: 5px; }
+        .logo p { color: #7f8c8d; font-size: 14px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; font-weight: 500; }
+        .form-group input { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; transition: border 0.2s; }
+        .form-group input:focus { border-color: #3498db; }
+        .btn { width: 100%; background: #3498db; color: white; border: none; padding: 13px; border-radius: 6px; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; margin-top: 5px; }
+        .btn:hover { background: #2980b9; }
+        .login-link { text-align: center; margin-top: 20px; font-size: 14px; color: #555; }
+        .login-link a { color: #3498db; text-decoration: none; font-weight: 500; }
+        .login-link a:hover { text-decoration: underline; }
+        .messages { margin-bottom: 15px; }
+        .messages li { list-style: none; padding: 10px 14px; border-radius: 6px; font-size: 13px; background: #fdecea; color: #e74c3c; margin-bottom: 8px; }
+        .messages li.success { background: #eafaf1; color: #2ecc71; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>ML Dashboard</h1>
+            <p>Créer un nouveau compte</p>
+        </div>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Nom d'utilisateur</label>
+                <input type="text" name="username" placeholder="nom_utilisateur" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="exemple@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" name="password1" placeholder="••••••••" required>
+            </div>
+            <div class="form-group">
+                <label>Confirmer le mot de passe</label>
+                <input type="password" name="password2" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn">Créer un compte</button>
+        </form>
+
+        <div class="login-link">
+            Déjà un compte ? <a href="{% url 'login' %}">Se connecter</a>
+        </div>
+    </div>
+</body>
+</html>
